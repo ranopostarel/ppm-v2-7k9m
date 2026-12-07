@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0E0D0C">
   <title>ROMA × SONYA — Выездной PPM v02</title>
   <meta property="og:title" content="ROMA × SONYA — Выездной PPM v02">
-  <meta property="og:description" content="Навигатор встречи и все 6 отработанных комментариев из рабочей Фигмы.">
+  <meta property="og:description" content="Навигатор встречи и все 6 отработанных комментов из рабочей Фигмы.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
@@ -445,6 +445,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      cursor: pointer;
       transition: border-color 0.18s ease, background 0.18s ease;
     }
 
@@ -488,12 +489,35 @@
       margin-top: 2px;
     }
 
+    .venue-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .inline-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(214, 138, 96, 0.35);
+      padding-bottom: 1px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .inline-link:hover {
+      border-color: var(--accent);
+      opacity: 0.9;
+    }
+
     .controls-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
+      align-items: start;
     }
 
     .pill-row {
@@ -523,6 +547,20 @@
       border-color: var(--accent-line);
       background: var(--accent-soft);
       color: var(--text);
+    }
+
+    .yuki-fixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(137, 173, 139, 0.35);
+      background: var(--ok-soft);
+      color: #C7DEC8;
+      font-size: 13px;
+      font-weight: 500;
     }
 
     .nav-card {
@@ -557,6 +595,12 @@
       margin: 5px 0 0;
       font-size: 14px;
       color: var(--text-soft);
+    }
+
+    .nav-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .nav-facts {
@@ -847,6 +891,7 @@
       .wrap { padding: 20px 15px 68px; }
       .slot-card, .config-panel, .nav-card, .confirm-box { padding: 16px; }
       .btn-primary, .btn-ghost { width: 100%; }
+      .nav-btn-row { width: 100%; }
     }
   </style>
 </head>
@@ -877,22 +922,22 @@
       </div>
       <h1>Рома <em>×</em> Соня</h1>
       <p class="hero-lead">
-        Рабочую Фигму оставили в офисе. Здесь — все шесть твоих комментариев в статусе «отработано»
-        и два спокойных сценария встречи: в четверг вечером по пути на Сокол или в субботу днём с прогулкой для Юки.
+        Фигму оставили на работе. Здесь — все шесть твоих комментов и два спокойных варианта,
+        как выдохнуть на этой неделе: в четверг вечером по пути на Сокол или в субботу днём на прогулке с Юки.
       </p>
 
       <div class="hero-meta">
         <div class="meta-cell">
-          <span class="meta-k">Раунд правок</span>
-          <span class="meta-v">6 из 6 закрыты</span>
+          <span class="meta-k">Комменты</span>
+          <span class="meta-v">6 из 6 разобрали</span>
         </div>
         <div class="meta-cell">
-          <span class="meta-k">Режим</span>
+          <span class="meta-k">Формат</span>
           <span class="meta-v">Без входа в Figma</span>
         </div>
         <div class="meta-cell">
           <span class="meta-k">Арт-дир прогулок</span>
-          <span class="meta-v">Юки (утверждён)</span>
+          <span class="meta-v">Юки · всегда в деле</span>
         </div>
         <div class="meta-cell">
           <span class="meta-k">Слоган недели</span>
@@ -902,16 +947,16 @@
 
       <div class="hero-actions">
         <a class="btn-primary" href="#slots">Выбрать день и место →</a>
-        <a class="btn-ghost" href="#comments">Посмотреть разбор 6 правок</a>
+        <a class="btn-ghost" href="#comments">Посмотреть разбор 6 комментов</a>
       </div>
     </section>
 
     <section id="slots">
       <div class="sec-head">
         <div>
-          <div class="sec-num">01 · Выездной слот · TBD снят</div>
+          <div class="sec-num">01 · Когда и где</div>
           <h2>Две опции на этой неделе</h2>
-          <p class="sec-sub">Выбирай день, который меньше всего нагружает голову. Всё находится на одной прямой между Белорусской и Соколом.</p>
+          <p class="sec-sub">Выбирай день, который меньше всего нагружает голову. Всё рядом — между Белорусской и Соколом.</p>
         </div>
       </div>
 
@@ -922,15 +967,15 @@
             <span class="slot-check">Выбрано</span>
           </div>
           <div class="slot-day">Четверг, 10 декабря</div>
-          <div class="slot-time-line">19:00 – 20:00 · старт после работы</div>
+          <div class="slot-time-line">19:00 – 20:00 · после работы</div>
           <p class="slot-desc">
-            Выдохнуть после рабочего дня без лишней дороги: 5–10 минут от Белорусской по пути домой на Сокол.
-            У Ромы вечер свободный, созвонов нет.
+            Спокойно выдохнуть после рабочего дня без лишней дороги: 5–10 минут от Белорусской по пути домой на Сокол.
+            Вечер свободный, можно никуда не торопиться.
           </p>
           <div class="slot-tags">
             <span class="tag">По пути на Сокол</span>
-            <span class="tag">Вино / коктейли</span>
-            <span class="tag">Спокойный свет</span>
+            <span class="tag">Уютный ужин</span>
+            <span class="tag">С Юки</span>
           </div>
         </button>
 
@@ -946,7 +991,7 @@
             зайти за кофе и спокойно пообедать рядом с Соколом.
           </p>
           <div class="slot-tags">
-            <span class="tag">Можно с Юки</span>
+            <span class="tag">С Юки</span>
             <span class="tag">Чапаевский парк</span>
             <span class="tag">Кофе + обед</span>
           </div>
@@ -955,22 +1000,19 @@
 
       <div class="config-panel">
         <div>
-          <div class="config-group-label" id="venueGroupLabel">Локация на четверг</div>
+          <div class="config-group-label" id="venueGroupLabel">Куда пойдём в четверг</div>
           <div class="venue-grid" id="venueGrid"></div>
         </div>
 
         <div class="controls-row">
           <div>
-            <div class="config-group-label">Время старта</div>
+            <div class="config-group-label">Во сколько</div>
             <div class="pill-row" id="timePills"></div>
           </div>
 
           <div>
-            <div class="config-group-label">Юки в кадре</div>
-            <div class="pill-row" id="yukiPills">
-              <button type="button" class="pill" data-yuki="yes">С Юки</button>
-              <button type="button" class="pill is-selected" data-yuki="no">Без Юки</button>
-            </div>
+            <div class="config-group-label">Юки</div>
+            <div class="yuki-fixed">Всегда с Юки</div>
           </div>
 
           <div>
@@ -987,9 +1029,9 @@
     <section id="navigator">
       <div class="sec-head">
         <div>
-          <div class="sec-num">02 · Навигатор встречи</div>
-          <h2>Карточка выбранного сценария</h2>
-          <p class="sec-sub">Обновляется под твой выбор выше: адрес, дорога, статус по Юки и короткая повестка вечера.</p>
+          <div class="sec-num">02 · Навигатор</div>
+          <h2>Куда идём и как добраться</h2>
+          <p class="sec-sub">Меняется под твой выбор выше: адрес, сайт ресторана, дорога и короткий план.</p>
         </div>
       </div>
 
@@ -999,24 +1041,29 @@
             <h3 class="nav-place-title" id="navTitle">—</h3>
             <p class="nav-place-sub" id="navSub">—</p>
           </div>
-          <a class="btn-ghost" id="navMapLink" href="#" target="_blank" rel="noopener noreferrer">
-            Открыть в Яндекс Картах ↗
-          </a>
+          <div class="nav-btn-row" id="navBtnRow">
+            <a class="btn-ghost" id="navSiteLink" href="#" target="_blank" rel="noopener noreferrer">
+              Сайт ресторана ↗
+            </a>
+            <a class="btn-ghost" id="navMapLink" href="#" target="_blank" rel="noopener noreferrer">
+              Яндекс Карты ↗
+            </a>
+          </div>
         </div>
 
         <div class="yuki-alert" id="yukiAlert"></div>
 
         <div class="nav-facts">
           <div class="fact-box">
-            <div class="fact-label">Логистика</div>
+            <div class="fact-label">Как добраться</div>
             <div class="fact-val" id="navRoute">—</div>
           </div>
           <div class="fact-box">
-            <div class="fact-label">Часы и кухня</div>
+            <div class="fact-label">Еда и часы</div>
             <div class="fact-val" id="navHours">—</div>
           </div>
           <div class="fact-box">
-            <div class="fact-label">Режим с Юки</div>
+            <div class="fact-label">Как там с Юки</div>
             <div class="fact-val" id="navDog">—</div>
           </div>
         </div>
@@ -1024,7 +1071,7 @@
         <div class="agenda-strip">
           <div class="agenda-item">
             <strong>1. Торги по креслу с Озона</strong>
-            Второе кресло в резерве. Наценка за редкость обсуждается за бокалом или кофе.
+            Второе кресло в резерве. Наценку за редкость обсудим за кофе или ужином.
           </div>
           <div class="agenda-item">
             <strong>2. Пауза от «8 дней на пост»</strong>
@@ -1041,9 +1088,9 @@
     <section id="comments">
       <div class="sec-head">
         <div>
-          <div class="sec-num">03 · Changelog · Рабочая Фигма v01 → v02</div>
-          <h2>Все 6 комментариев отработаны</h2>
-          <p class="sec-sub">Собрали каждую твою заметку с прошлого борда, чтобы ничего не потерялось в комментариях Фигмы.</p>
+          <div class="sec-num">03 · Все правки с Фигмы</div>
+          <h2>Все 6 комментов разобрали</h2>
+          <p class="sec-sub">Собрали каждую твою заметку с прошлого борда, чтобы ничего не потерялось.</p>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Фильтр правок">
           <button type="button" class="filter-btn is-active" data-filter="all">Все · 6</button>
@@ -1059,7 +1106,7 @@
               <div class="c-ref">Asset 01 · В торгах</div>
               <h3 class="c-title">Кресло с Озона за 8 000 ₽</h3>
             </div>
-            <span class="c-badge live">К переговорам</span>
+            <span class="c-badge live">Обсудим лично</span>
           </div>
           <div class="c-quote">
             <span class="s-avatar" aria-hidden="true">S</span>
@@ -1069,8 +1116,8 @@
             </div>
           </div>
           <p class="c-answer">
-            <strong>Ответ продакшена:</strong> Вынесли первым пунктом повестки. Второе кресло держим в резерве,
-            входящий оффер в памяти, наценку за редкость и опыт в продажах 3 часа фиксируем лично за столом.
+            <strong>Ответ продакшена:</strong> Первым делом за столом. Второе кресло держим в резерве,
+            входящий оффер помним, наценку за редкость и три часа опыта в продажах обсудим за кофе или ужином.
           </p>
         </article>
 
@@ -1080,7 +1127,7 @@
               <div class="c-ref">Словарь · Редкий вид</div>
               <h3 class="c-title">«Продюсер, который не курит»</h3>
             </div>
-            <span class="c-badge live">На проверке</span>
+            <span class="c-badge live">Расследуем</span>
           </div>
           <div class="c-quote">
             <span class="s-avatar" aria-hidden="true">S</span>
@@ -1090,8 +1137,7 @@
             </div>
           </div>
           <p class="c-answer">
-            <strong>Ответ продакшена:</strong> Служебное расследование завершено: только фильтр-кофе, эспрессо
-            и честный вечерний бокал. Рукава рубашки (под флиской) готовы к визуальному осмотру на выездном PPM.
+            <strong>Ответ продакшена:</strong> Запустили служебное расследование.
           </p>
         </article>
 
@@ -1111,8 +1157,8 @@
             </div>
           </div>
           <p class="c-answer">
-            <strong>Ответ продакшена:</strong> Зафиксировано в протоколе. Рабочие чаты, испыталка,
-            сезонная тревога и сложные рамки брифов остаются снаружи — на пару часов только воздух и живой разговор.
+            <strong>Ответ продакшена:</strong> Договорились. Рабочие чаты, испыталка, сезонная тревога
+            и сложные рамки брифов остаются снаружи — на пару часов только воздух и живой разговор.
           </p>
         </article>
 
@@ -1122,7 +1168,7 @@
               <div class="c-ref">Тайминг 02 · Декабрь</div>
               <h3 class="c-title">Инсайдерская торговля</h3>
             </div>
-            <span class="c-badge ok">В смете</span>
+            <span class="c-badge ok">В деле</span>
           </div>
           <div class="c-quote">
             <span class="s-avatar" aria-hidden="true">S</span>
@@ -1132,8 +1178,8 @@
             </div>
           </div>
           <p class="c-answer">
-            <strong>Ответ продакшена:</strong> Взяли в работу. Свежий пакет историй про креатив и продакшн
-            из-за кулис уже собран. Имена в файл не пишем — только устно, под NDA на салфетке.
+            <strong>Ответ продакшена:</strong> Свежие истории про креатив и продакшн из-за кулис уже собраны.
+            Имена в файл не пишем — только устно, под честное слово.
           </p>
         </article>
 
@@ -1153,8 +1199,8 @@
             </div>
           </div>
           <p class="c-answer">
-            <strong>Ответ продакшена:</strong> Статус TBD сняли. В блоке 01 собрали два готовых сценария —
-            четверг 10.12 вечером по пути на Сокол и суббота 12.12 днём с прогулкой. Выбираешь кликом, бронь на Роме.
+            <strong>Ответ продакшена:</strong> TBD убрали. Выше два готовых варианта — четверг вечером по пути
+            на Сокол и суббота днём с прогулкой. Выбирай, что комфортнее, бронь на Роме.
           </p>
         </article>
 
@@ -1174,8 +1220,8 @@
             </div>
           </div>
           <p class="c-answer">
-            <strong>Ответ продакшена:</strong> Сертифицированная система «Нравится / Не нравится» закрыла раунд v01
-            без единого возврата. Переходим из Фигмы в реальную локацию.
+            <strong>Ответ продакшена:</strong> Принято без единой правки. Система «Нравится / Не нравится»
+            закрыла первый раунд.
           </p>
         </article>
       </div>
@@ -1184,9 +1230,9 @@
     <section id="confirm">
       <div class="sec-head">
         <div>
-          <div class="sec-num">04 · Фиксация слота</div>
+          <div class="sec-num">04 · Итог</div>
           <h2>Отправить выбор в один клик</h2>
-          <p class="sec-sub">Сообщение собирается автоматически из выбранного дня, локации и времени. Нажми — и Telegram откроет чат с готовым текстом.</p>
+          <p class="sec-sub">Сообщение собирается само из того, что ты выбрала выше. Нажми — и Telegram откроет чат с готовым текстом.</p>
         </div>
       </div>
 
@@ -1197,7 +1243,7 @@
           class="note-input"
           id="customNote"
           maxlength="180"
-          placeholder="Если хочется добавить правку (например: давай чуть позже / хочу в другое место)..."
+          placeholder="Если хочется добавить что-то своё (например: давай чуть позже / хочу в другое место)..."
           aria-label="Дополнительный комментарий"
         >
         <div class="confirm-actions">
@@ -1227,11 +1273,14 @@
             name: 'Виноград не виноват',
             badge: 'Основная',
             addr: 'Ленинградский проспект, 48 · м. Аэропорт / Динамо',
-            note: 'Камерная винотека и ресторан с панорамными окнами, европейской кухней и винным стеллажом на 1000+ позиций.',
+            note: 'Камерное бистро с панорамными окнами, спокойным светом и европейской кухней — тартары, паста, закуски.',
             route: '5–10 минут от Белорусской по прямой ветке в сторону Сокола. После ужина быстро до дома без крюков.',
-            hours: 'До 00:00 · тартары, паста, закуски к вину, спокойный вечерний свет.',
-            dog: 'Dog-friendly без жёсткого лимита по размеру. Если с Юки — при брони попросим просторный стол.',
+            hours: 'До 00:00 · европейская кухня, тартары, паста, уютная вечерняя посадка.',
+            dog: 'С Юки можно — лимита по размеру нет. При брони попросим просторный стол.',
             dogRestricted: false,
+            siteUrl: 'https://vnvbar.ru/',
+            siteLabel: 'Сайт «Виноград не виноват»',
+            extraLinks: [],
             mapQuery: 'Москва, Ленинградский проспект, 48, Виноград не виноват'
           },
           {
@@ -1239,11 +1288,14 @@
             name: 'Anna Bistro',
             badge: 'Альтернатива',
             addr: 'Ленинградский проспект, 36, стр. 38 · м. Петровский парк',
-            note: 'Камерное бистро в винтажном интерьере у Петровского парка: евро-азиатская кухня и авторские коктейли.',
+            note: 'Камерное бистро в винтажном интерьере у Петровского парка: комфортная европейская кухня с азиатскими акцентами.',
             route: 'У ВТБ Арена Парк — одна остановка от Белорусской и дальше прямо до Сокола.',
-            hours: '10:00 – 23:00 · тартар, роллы, крабовые котлеты, авторские коктейли и вино.',
-            dog: 'Dog-friendly (можно со всеми питомцами). Для Юки заранее уточним просторную посадку.',
+            hours: '10:00 – 23:00 · тартар, роллы, крабовые котлеты, десерты.',
+            dog: 'Dog-friendly, можно со всеми собаками. Для Юки заранее попросим просторный стол.',
             dogRestricted: false,
+            siteUrl: 'https://annabistro.ru/',
+            siteLabel: 'Сайт Anna Bistro',
+            extraLinks: [],
             mapQuery: 'Москва, Ленинградский проспект, 36с38, Anna Bistro'
           }
         ],
@@ -1256,8 +1308,14 @@
             note: 'Свободный субботний маршрут: сначала прогулка с Юки по парку, потом фильтр в Skuratov и неспешный обед в «Виноград не виноват» или Anna Bistro.',
             route: 'Всё в пешей доступности рядом с Соколом и м. Аэропорт — никуда далеко ехать не нужно.',
             hours: 'Skuratov 06:55 – 22:05 · дальше переходим в тёплое бистро без спешки.',
-            dog: 'Максимальный комфорт для Юки: в Skuratov и обеденные точки маршрута пускают с большими собаками.',
+            dog: 'Максимальный комфорт для Юки: и в Skuratov, и в обеденные точки маршрута пускают с большими собаками.',
             dogRestricted: false,
+            siteUrl: 'https://skuratovcoffee.ru/',
+            siteLabel: 'Skuratov',
+            extraLinks: [
+              { label: 'Виноград не виноват', url: 'https://vnvbar.ru/' },
+              { label: 'Anna Bistro', url: 'https://annabistro.ru/' }
+            ],
             mapQuery: 'Москва, улица Усиевича, 12, Skuratov Coffee'
           },
           {
@@ -1268,8 +1326,11 @@
             note: 'Светлое фермерское бистро с органическими завтраками, обедами и спокойной дневной атмосферой в двух шагах от парка.',
             route: 'Рядом с Чапаевским парком, м. Аэропорт / Сокол. Удобно совместить с прогулкой.',
             hours: '09:00 – 23:00 · поздние завтраки, фермерские блюда, десерты и лавка.',
-            dog: 'Нюанс: по общим правилам сети в зал пускают собак до 35 см в холке. Если идём с Юки — позвоним уточнить или возьмём маршрут 1.',
+            dog: 'Нюанс: по общим правилам сети в зал пускают собак до 35 см в холке. Перед выходом позвоним уточнить посадку для Юки или пойдём по первому маршруту.',
             dogRestricted: true,
+            siteUrl: 'https://m2-cafe.ru/',
+            siteLabel: 'Сайт M2 Органик Клуб',
+            extraLinks: [],
             mapQuery: 'Москва, проезд Аэропорта, 8, M2 Органик Клуб'
           }
         ]
@@ -1284,7 +1345,6 @@
         day: 'thu',
         venueId: 'vinograd',
         time: '19:30',
-        yuki: 'no',
         dress: 'optB',
         note: ''
       };
@@ -1294,6 +1354,7 @@
       const timePills = document.getElementById('timePills');
       const navTitle = document.getElementById('navTitle');
       const navSub = document.getElementById('navSub');
+      const navSiteLink = document.getElementById('navSiteLink');
       const navMapLink = document.getElementById('navMapLink');
       const navRoute = document.getElementById('navRoute');
       const navHours = document.getElementById('navHours');
@@ -1323,26 +1384,43 @@
       function renderVenues() {
         const list = VENUES[state.day];
         venueGroupLabel.textContent = state.day === 'thu'
-          ? 'Локация на четверг · 10 декабря'
-          : 'Локация на субботу · 12 декабря';
+          ? 'Куда пойдём в четверг · 10 декабря'
+          : 'Куда пойдём в субботу · 12 декабря';
 
         venueGrid.innerHTML = '';
         list.forEach(v => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'venue-card' + (v.id === state.venueId ? ' is-selected' : '');
-          btn.innerHTML =
+          const card = document.createElement('div');
+          card.className = 'venue-card' + (v.id === state.venueId ? ' is-selected' : '');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+
+          const links = [{ label: v.siteLabel, url: v.siteUrl }].concat(v.extraLinks || []);
+          const linksHtml = links.map(l =>
+            '<a class="inline-link" href="' + l.url + '" target="_blank" rel="noopener noreferrer">' + l.label + ' ↗</a>'
+          ).join('');
+
+          card.innerHTML =
             '<div class="venue-head">' +
               '<span class="venue-name">' + v.name + '</span>' +
               '<span class="venue-badge">' + v.badge + '</span>' +
             '</div>' +
             '<div class="venue-addr">' + v.addr + '</div>' +
-            '<div class="venue-note">' + v.note + '</div>';
-          btn.addEventListener('click', () => {
+            '<div class="venue-note">' + v.note + '</div>' +
+            '<div class="venue-links">' + linksHtml + '</div>';
+
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
             state.venueId = v.id;
             renderAll();
           });
-          venueGrid.appendChild(btn);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              state.venueId = v.id;
+              renderAll();
+            }
+          });
+          venueGrid.appendChild(card);
         });
       }
 
@@ -1365,10 +1443,7 @@
         });
       }
 
-      function renderStaticPills() {
-        document.querySelectorAll('#yukiPills .pill').forEach(p => {
-          p.classList.toggle('is-selected', p.dataset.yuki === state.yuki);
-        });
+      function renderDressPills() {
         document.querySelectorAll('#dressPills .pill').forEach(p => {
           p.classList.toggle('is-selected', p.dataset.dress === state.dress);
         });
@@ -1379,13 +1454,15 @@
         const dayText = state.day === 'thu' ? 'Четверг, 10 декабря' : 'Суббота, 12 декабря';
         navTitle.textContent = v.name;
         navSub.textContent = dayText + ' в ' + state.time + ' · ' + v.addr;
+        navSiteLink.href = v.siteUrl;
+        navSiteLink.textContent = v.siteLabel + ' ↗';
         navMapLink.href = 'https://yandex.ru/maps/?text=' + encodeURIComponent(v.mapQuery);
         navRoute.textContent = v.route;
         navHours.textContent = v.hours;
         navDog.textContent = v.dog;
 
-        if (v.dogRestricted && state.yuki === 'yes') {
-          yukiAlert.textContent = 'Честная пометка по Юки: у M2 Органик Клуб в правилах зала стоит лимит до 35 см в холке. Перед выходом позвоним уточнить посадку для борзой — либо просто переключись на «Чапаевский парк + Skuratov + обед», там с Юки без вопросов.';
+        if (v.dogRestricted) {
+          yukiAlert.textContent = 'Пометка по Юки: у M2 Органик Клуб в правилах зала стоит лимит до 35 см в холке. Перед выходом позвоним уточнить посадку для борзой — либо просто переключись на «Чапаевский парк + Skuratov + обед», там с Юки без вопросов.';
           yukiAlert.classList.add('is-visible');
         } else {
           yukiAlert.classList.remove('is-visible');
@@ -1395,16 +1472,15 @@
       function buildMessage() {
         const v = currentVenue();
         const dayShort = state.day === 'thu' ? 'четверг, 10 декабря' : 'субботу, 12 декабря';
-        const yukiText = state.yuki === 'yes' ? 'берем Юки' : 'без Юки';
         const dressText = state.dress === 'optB'
-          ? 'дресс-код: опция Б (флиска + честная рубашка)'
-          : 'дресс-код: опция А (каблуки 1 км/ч)';
-        let msg = 'Согласую выездной PPM v02:\n' +
+          ? 'опция Б (флиска + честная рубашка)'
+          : 'опция А (каблуки 1 км/ч)';
+        let msg = 'По выездному PPM v02:\n' +
           '• Когда: ' + dayShort + ', в ' + state.time + '\n' +
           '• Где: ' + v.name + '\n' +
-          '• Формат: ' + yukiText + ', ' + dressText;
+          '• Формат: обязательно с Юки, дресс-код — ' + dressText;
         if (state.note.trim()) {
-          msg += '\n• Комментарий: ' + state.note.trim();
+          msg += '\n• От себя: ' + state.note.trim();
         }
         return msg;
       }
@@ -1419,7 +1495,7 @@
         renderDayCards();
         renderVenues();
         renderTimes();
-        renderStaticPills();
+        renderDressPills();
         renderNavigator();
         renderConfirm();
       }
@@ -1431,15 +1507,7 @@
             state.day = nextDay;
             state.venueId = VENUES[nextDay][0].id;
             state.time = TIMES[nextDay][1];
-            state.yuki = nextDay === 'sat' ? 'yes' : 'no';
           }
-          renderAll();
-        });
-      });
-
-      document.querySelectorAll('#yukiPills .pill').forEach(p => {
-        p.addEventListener('click', () => {
-          state.yuki = p.dataset.yuki;
           renderAll();
         });
       });
