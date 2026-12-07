@@ -859,6 +859,132 @@
       color: var(--text-muted);
     }
 
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      background: transparent;
+      padding: 0 0 1px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .disclaimer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 9, 8, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .disclaimer-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .disclaimer-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 26px 24px 22px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(180deg, #1D1A17 0%, #141210 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s ease;
+    }
+
+    .disclaimer-overlay.is-open .disclaimer-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .disclaimer-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .disclaimer-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(27px, 6.4vw, 33px);
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    .disclaimer-body {
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--text-soft);
+    }
+
+    .disclaimer-body p {
+      margin: 0;
+    }
+
+    .disclaimer-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .disclaimer-actions .btn-primary {
+      width: 100%;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .disclaimer-fineprint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .disclaimer-overlay,
+      .disclaimer-card {
+        transition: none;
+      }
+    }
+
     @media (max-width: 720px) {
       .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .slot-grid,
@@ -878,6 +1004,8 @@
       .slot-card, .config-panel, .nav-card, .confirm-box { padding: 16px; }
       .btn-primary, .btn-ghost { width: 100%; }
       .nav-btn-row { width: 100%; }
+      .disclaimer-overlay { padding: 16px; }
+      .disclaimer-card { padding: 22px 18px 18px; }
     }
   </style>
 </head>
@@ -1241,9 +1369,32 @@
 
     <footer>
       <span>SONYA × ROMA · CALL SHEET V02</span>
-      <span>ДЕКАБРЬ 2026 · МОСКВА</span>
+      <div class="footer-right">
+        <span>ДЕКАБРЬ 2026 · МОСКВА</span>
+        <button type="button" class="footer-link" id="reopenDisclaimer">Дисклеймер</button>
+      </div>
     </footer>
   </main>
+
+  <div class="disclaimer-overlay" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle" aria-hidden="true">
+    <div class="disclaimer-card">
+      <div class="disclaimer-kicker">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Дисклеймер · перед просмотром</span>
+      </div>
+      <h2 class="disclaimer-title" id="disclaimerTitle">Пояснительная для Департамента красоты</h2>
+      <div class="disclaimer-body">
+        <p>Автор честно признаёт: стиль и дизайн этой страницы далеки от чего-то приличного.</p>
+        <p>Задачи обидеть тонкий вкус Департамента красоты не было — хотелось просто собрать технически удобную вещь, чтобы не открывать Фигму.</p>
+      </div>
+      <div class="disclaimer-actions">
+        <button type="button" class="btn-primary" id="disclaimerAcceptBtn">
+          Департамент красоты принимает пояснение
+        </button>
+        <span class="disclaimer-fineprint">Нажимая, вы соглашаетесь не судить по сетке и отступам</span>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1547,7 +1698,48 @@
       }, { rootMargin: '-30% 0px -55% 0px' });
       sections.forEach(s => observer.observe(s));
 
+      const DISCLAIMER_KEY = 'ppm_v2_disclaimer_ok';
+      const disclaimerModal = document.getElementById('disclaimerModal');
+      const disclaimerAcceptBtn = document.getElementById('disclaimerAcceptBtn');
+      const reopenDisclaimer = document.getElementById('reopenDisclaimer');
+
+      function hasAcceptedDisclaimer() {
+        try {
+          return localStorage.getItem(DISCLAIMER_KEY) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function openDisclaimer() {
+        disclaimerModal.classList.add('is-open');
+        disclaimerModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDisclaimer(persist) {
+        disclaimerModal.classList.remove('is-open');
+        disclaimerModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (persist) {
+          try {
+            localStorage.setItem(DISCLAIMER_KEY, '1');
+          } catch (_) {}
+        }
+      }
+
+      disclaimerAcceptBtn.addEventListener('click', () => closeDisclaimer(true));
+      reopenDisclaimer.addEventListener('click', openDisclaimer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && disclaimerModal.classList.contains('is-open')) {
+          closeDisclaimer(true);
+        }
+      });
+
       renderAll();
+      if (!hasAcceptedDisclaimer()) {
+        openDisclaimer();
+      }
     })();
   </script>
 </body>
