@@ -513,7 +513,7 @@
 
     .controls-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
@@ -547,20 +547,6 @@
       border-color: var(--accent-line);
       background: var(--accent-soft);
       color: var(--text);
-    }
-
-    .yuki-fixed {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      min-height: 36px;
-      border-radius: 999px;
-      border: 1px solid rgba(137, 173, 139, 0.35);
-      background: var(--ok-soft);
-      color: #C7DEC8;
-      font-size: 13px;
-      font-weight: 500;
     }
 
     .nav-card {
@@ -923,7 +909,7 @@
       <h1>Соня <em>×</em> Рома</h1>
       <p class="hero-lead">
         Фигму оставили на работе. Здесь — все шесть твоих комментов и два спокойных варианта,
-        как выдохнуть на этой неделе: в четверг вечером по пути на Сокол или в субботу днём на прогулке с Юки.
+        как выдохнуть на этой неделе: в четверг вечером по пути на Сокол или в субботу днём у парка.
       </p>
 
       <div class="hero-meta">
@@ -936,8 +922,8 @@
           <span class="meta-v">Без входа в Figma</span>
         </div>
         <div class="meta-cell">
-          <span class="meta-k">Арт-дир прогулок</span>
-          <span class="meta-v">Юки · всегда в деле</span>
+          <span class="meta-k">Район</span>
+          <span class="meta-v">Белорусская — Сокол</span>
         </div>
         <div class="meta-cell">
           <span class="meta-k">Слоган недели</span>
@@ -975,7 +961,7 @@
           <div class="slot-tags">
             <span class="tag">По пути на Сокол</span>
             <span class="tag">Уютный ужин</span>
-            <span class="tag">С Юки</span>
+            <span class="tag">Без спешки</span>
           </div>
         </button>
 
@@ -987,13 +973,13 @@
           <div class="slot-day">Суббота, 12 декабря</div>
           <div class="slot-time-line">12:30 – 14:30 · неспешный бранч и воздух</div>
           <p class="slot-desc">
-            Встреча без шлейфа рабочего дня и усталости. Можно начать с прогулки по Чапаевскому парку вместе с Юки,
+            Встреча без шлейфа рабочего дня и усталости. Можно начать с прогулки по Чапаевскому парку (конечно, с Юки),
             зайти за кофе и спокойно пообедать рядом с Соколом.
           </p>
           <div class="slot-tags">
-            <span class="tag">С Юки</span>
             <span class="tag">Чапаевский парк</span>
             <span class="tag">Кофе + обед</span>
+            <span class="tag">Dog-friendly</span>
           </div>
         </button>
       </div>
@@ -1008,11 +994,6 @@
           <div>
             <div class="config-group-label">Во сколько</div>
             <div class="pill-row" id="timePills"></div>
-          </div>
-
-          <div>
-            <div class="config-group-label">Юки</div>
-            <div class="yuki-fixed">Всегда с Юки</div>
           </div>
 
           <div>
@@ -1063,7 +1044,7 @@
             <div class="fact-val" id="navHours">—</div>
           </div>
           <div class="fact-box">
-            <div class="fact-label">Как там с Юки</div>
+            <div class="fact-label">Посадка и нюансы</div>
             <div class="fact-val" id="navDog">—</div>
           </div>
         </div>
@@ -1276,7 +1257,7 @@
             note: 'Камерное бистро с панорамными окнами, спокойным светом и европейской кухней — тартары, паста, закуски.',
             route: '5–10 минут от Белорусской по прямой ветке в сторону Сокола. После ужина быстро до дома без крюков.',
             hours: 'До 00:00 · европейская кухня, тартары, паста, уютная вечерняя посадка.',
-            dog: 'С Юки можно — лимита по размеру нет. При брони попросим просторный стол.',
+            dog: 'Спокойная вечерняя посадка, dog-friendly без лимита по размеру — при брони попросим просторный стол.',
             dogRestricted: false,
             siteUrl: 'https://vnvbar.ru/',
             siteLabel: 'Сайт «Виноград не виноват»',
@@ -1291,7 +1272,7 @@
             note: 'Камерное бистро в винтажном интерьере у Петровского парка: комфортная европейская кухня с азиатскими акцентами.',
             route: 'У ВТБ Арена Парк — одна остановка от Белорусской и дальше прямо до Сокола.',
             hours: '10:00 – 23:00 · тартар, роллы, крабовые котлеты, десерты.',
-            dog: 'Dog-friendly, можно со всеми собаками. Для Юки заранее попросим просторный стол.',
+            dog: 'Камерный зал, dog-friendly без ограничений — при брони попросим стол поудобнее.',
             dogRestricted: false,
             siteUrl: 'https://annabistro.ru/',
             siteLabel: 'Сайт Anna Bistro',
@@ -1303,12 +1284,12 @@
           {
             id: 'park_combo',
             name: 'Чапаевский парк + Skuratov + обед',
-            badge: 'Идеально с Юки',
+            badge: 'Основной маршрут',
             addr: 'Чапаевский парк → ул. Усиевича, 12 → Ленинградский пр., 48',
-            note: 'Свободный субботний маршрут: сначала прогулка с Юки по парку, потом фильтр в Skuratov и неспешный обед в «Виноград не виноват» или Anna Bistro.',
+            note: 'Свободный субботний маршрут: сначала прогулка по парку, потом фильтр в Skuratov и неспешный обед в «Виноград не виноват» или Anna Bistro.',
             route: 'Всё в пешей доступности рядом с Соколом и м. Аэропорт — никуда далеко ехать не нужно.',
             hours: 'Skuratov 06:55 – 22:05 · дальше переходим в тёплое бистро без спешки.',
-            dog: 'Максимальный комфорт для Юки: и в Skuratov, и в обеденные точки маршрута пускают с большими собаками.',
+            dog: 'Вся связка dog-friendly: пускают и в Skuratov, и в оба бистро без ограничений по размеру.',
             dogRestricted: false,
             siteUrl: 'https://skuratovcoffee.ru/',
             siteLabel: 'Skuratov',
@@ -1326,7 +1307,7 @@
             note: 'Светлое фермерское бистро с органическими завтраками, обедами и спокойной дневной атмосферой в двух шагах от парка.',
             route: 'Рядом с Чапаевским парком, м. Аэропорт / Сокол. Удобно совместить с прогулкой.',
             hours: '09:00 – 23:00 · поздние завтраки, фермерские блюда, десерты и лавка.',
-            dog: 'Нюанс: по общим правилам сети в зал пускают собак до 35 см в холке. Перед выходом позвоним уточнить посадку для Юки или пойдём по первому маршруту.',
+            dog: 'Нюанс: в правилах зала лимит для собак до 35 см в холке — перед выходом уточним посадку звонком или выберем первый маршрут.',
             dogRestricted: true,
             siteUrl: 'https://m2-cafe.ru/',
             siteLabel: 'Сайт M2 Органик Клуб',
@@ -1462,7 +1443,7 @@
         navDog.textContent = v.dog;
 
         if (v.dogRestricted) {
-          yukiAlert.textContent = 'Пометка по Юки: у M2 Органик Клуб в правилах зала стоит лимит до 35 см в холке. Перед выходом позвоним уточнить посадку для борзой — либо просто переключись на «Чапаевский парк + Skuratov + обед», там с Юки без вопросов.';
+          yukiAlert.textContent = 'Нюанс по залу: у M2 Органик Клуб в правилах лимит для собак до 35 см в холке. Если пойдём с Юки — позвоним уточнить посадку заранее или переключимся на первый маршрут.';
           yukiAlert.classList.add('is-visible');
         } else {
           yukiAlert.classList.remove('is-visible');
@@ -1478,7 +1459,7 @@
         let msg = 'По выездному PPM v02:\n' +
           '• Когда: ' + dayShort + ', в ' + state.time + '\n' +
           '• Где: ' + v.name + '\n' +
-          '• Формат: обязательно с Юки, дресс-код — ' + dressText;
+          '• Дресс-код: ' + dressText;
         if (state.note.trim()) {
           msg += '\n• От себя: ' + state.note.trim();
         }
